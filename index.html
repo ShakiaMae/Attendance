@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HIFBC Bugallon Attendance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="assets/hifbc-logo.png" alt="HIFBC Bugallon logo" class="brand-logo" />
+      <div>
+        <strong>HIFBC</strong>
+        <span>Bugallon Attendance</span>
+      </div>
+    </div>
+    <nav id="nav">
+      <button type="button" class="nav-item active" data-view="dashboard">
+        <span class="icon">▣</span> Dashboard
+      </button>
+      <button type="button" class="nav-item" data-view="members">
+        <span class="icon">◎</span> Members
+      </button>
+      <button type="button" class="nav-item" data-view="sundays">
+        <span class="icon">◷</span> Sundays
+      </button>
+      <button type="button" class="nav-item" data-view="attendance">
+        <span class="icon">✓</span> Attendance
+      </button>
+      <button type="button" class="nav-item" data-view="reports">
+        <span class="icon">▤</span> Reports
+      </button>
+      <button type="button" class="nav-item" data-view="notifications">
+        <span class="icon">🔔</span> Notifications
+      </button>
+      <button type="button" class="nav-item" data-view="settings">
+        <span class="icon">⚙</span> Settings
+      </button>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="pageSubtitle">Welcome back! Here's your Sunday attendance overview.</p>
+      </div>
+      <div class="topbar-right">
+        <label class="search">
+          <span>⌕</span>
+          <input type="search" placeholder="Search members, Sundays..." id="searchInput" />
+        </label>
+        <div class="profile">
+          <div class="avatar">HB</div>
+          <div>
+            <strong>HIFBC Bugallon</strong>
+            <span>Admin</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="stats" id="stats"></section>
+
+    <!-- Dashboard -->
+    <section class="view active" id="view-dashboard">
+      <div class="panels dashboard-panels">
+        <article class="card table-card">
+          <div class="card-head">
+            <div>
+              <h2>This Sunday</h2>
+              <p class="card-sub" id="dashboardSundayLabel"></p>
+            </div>
+            <button type="button" class="btn-primary" id="markAttendanceBtn">+ Mark Attendance</button>
+          </div>
+          <div class="status-lists" id="sundayStatusLists"></div>
+        </article>
+
+        <div class="dashboard-side">
+          <article class="card calendar-card">
+            <div class="card-head">
+              <h2>Calendar</h2>
+              <div class="calendar-nav">
+                <button type="button" class="calendar-arrow" id="calendarPrev" aria-label="Previous month">‹</button>
+                <span id="calendarMonthLabel"></span>
+                <button type="button" class="calendar-arrow" id="calendarNext" aria-label="Next month">›</button>
+              </div>
+            </div>
+            <div class="calendar" id="calendar"></div>
+            <p class="calendar-note">Sundays are highlighted. Click a Sunday to view attendance.</p>
+          </article>
+
+          <article class="card activity-card">
+            <div class="card-head">
+              <h2>Recent Activity</h2>
+              <button type="button" class="btn-link" id="viewAllActivityBtn">View All</button>
+            </div>
+            <ul class="activity" id="activityList"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Members -->
+    <section class="view" id="view-members">
+      <article class="card">
+        <div class="card-head">
+          <h2>Church Members</h2>
+          <div class="head-actions">
+            <select id="membersSundayFilter"></select>
+            <button type="button" class="btn-primary" id="markFromMembersBtn">+ Mark Attendance</button>
+          </div>
+        </div>
+        <div class="bulk-bar">
+          <span>Mark all members:</span>
+          <button type="button" class="btn-present" id="membersAllPresentBtn">All Present</button>
+          <button type="button" class="btn-absent" id="membersAllAbsentBtn">All Absent</button>
+          <button type="button" class="btn-late" id="membersAllLateBtn">All Late</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Sunday</th>
+                <th>Status</th>
+                <th>Actions</th>
+                <th>Overall Rate</th>
+              </tr>
+            </thead>
+            <tbody id="membersBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- Sundays -->
+    <section class="view" id="view-sundays">
+      <article class="card">
+        <div class="card-head">
+          <h2>Sunday Dates</h2>
+          <button type="button" class="btn-primary" id="markFromSundaysBtn">+ Mark Attendance</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sunday</th>
+                <th>Present</th>
+                <th>Absent</th>
+                <th>Late</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="sundaysBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- Attendance -->
+    <section class="view" id="view-attendance">
+      <article class="card">
+        <div class="card-head">
+          <h2>All Attendance Records</h2>
+          <div class="head-actions">
+            <select id="sundayFilter"></select>
+            <button type="button" class="btn-new" id="newMemberBtn">+ New</button>
+            <button type="button" class="btn-primary" id="markFromAttendanceBtn">+ Mark Attendance</button>
+          </div>
+        </div>
+        <div class="bulk-bar">
+          <span>Quick mark selected Sunday:</span>
+          <button type="button" class="btn-present" id="markAllPresentBtn">Mark All Present</button>
+          <button type="button" class="btn-absent" id="markAllAbsentBtn">Mark All Absent</button>
+          <button type="button" class="btn-late" id="markAllLateBtn">Mark All Late</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Sunday</th>
+                <th>Status</th>
+                <th>Time</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- Reports -->
+    <section class="view" id="view-reports">
+      <article class="card">
+        <div class="card-head">
+          <h2>Attendance Report</h2>
+          <button type="button" class="btn-primary" id="exportReportBtn">Export CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr id="reportHeader"></tr>
+            </thead>
+            <tbody id="reportBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- Notifications -->
+    <section class="view" id="view-notifications">
+      <article class="card">
+        <div class="card-head">
+          <h2>All Activity</h2>
+          <button type="button" class="btn-link" id="clearActivityBtn">Clear</button>
+        </div>
+        <ul class="activity" id="allActivityList"></ul>
+      </article>
+    </section>
+
+    <!-- Settings -->
+    <section class="view" id="view-settings">
+      <article class="card settings-card">
+        <div class="card-head">
+          <h2>Admin Settings</h2>
+        </div>
+        <p class="settings-note">Manage HIFBC Bugallon attendance data.</p>
+        <div class="settings-actions">
+          <button type="button" class="btn-primary" id="resetDataBtn">Reset Sample Data</button>
+          <button type="button" class="btn-absent" id="clearAllBtn">Clear All Records</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Mark Attendance Modal -->
+  <div class="modal-backdrop" id="markModal" hidden>
+    <div class="modal" role="dialog" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle">Mark Attendance</h2>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">×</button>
+      </div>
+      <label class="field">
+        Sunday
+        <select id="modalSunday"></select>
+      </label>
+      <div class="modal-bulk">
+        <button type="button" class="btn-present" id="modalAllPresent">All Present</button>
+        <button type="button" class="btn-absent" id="modalAllAbsent">All Absent</button>
+        <button type="button" class="btn-late" id="modalAllLate">All Late</button>
+      </div>
+      <div class="mark-list" id="markList"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn-link" id="cancelModalBtn">Cancel</button>
+        <button type="button" class="btn-primary" id="saveAttendanceBtn">Save Attendance</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Member Modal -->
+  <div class="modal-backdrop" id="newMemberModal" hidden>
+    <div class="modal" role="dialog" aria-labelledby="newMemberTitle">
+      <div class="modal-head">
+        <h2 id="newMemberTitle">Add New Member</h2>
+        <button type="button" class="modal-close" id="closeNewMemberBtn" aria-label="Close">×</button>
+      </div>
+      <label class="field">
+        Member Name
+        <input type="text" id="newMemberName" placeholder="Enter full name" maxlength="40" />
+      </label>
+      <div class="modal-foot">
+        <button type="button" class="btn-link" id="cancelNewMemberBtn">Cancel</button>
+        <button type="button" class="btn-primary" id="saveNewMemberBtn">Add Member</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
